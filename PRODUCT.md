@@ -582,7 +582,7 @@ GNOME only sends a picture when something changes, and with several monitors it 
 
 On ChatGPT, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. Opensky crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
 
-On compatible gateways and OpenAI Responses, Opensky offers a close-up only while showing the full screen and only if the request has close-ups left.
+On compatible gateways, OpenAI Responses and local vision connections, Opensky offers a close-up only while showing the full screen and only if the request has close-ups left.
 
 **With several screens** on a Mac, Windows or X11, Opensky works where you do. Each request uses the screen with the window you’re in, or the one with your pointer if no window is open. It stays on that screen until the request ends, even if you click somewhere else meanwhile. If Opensky opens an app and that appears on another screen, it takes a new picture there before the next step. The bar and questions open on the same screen. If you drag the bar, it stays where you put it. A built-in command such as “scroll down” or “click” works at your pointer, whichever screen that’s on.
 
