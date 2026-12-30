@@ -463,6 +463,56 @@ test("CLI cancellation reaches the running shortcut and stops the next step", as
   assert.deepEqual(d.log, []);
 });
 
+test("the last Windows character gets a single rest before the next step", async () => {
+  for (const [slow, ime, rest] of [
+    [false, false, 55],
+    [true, false, 265],
+    [false, true, 170],
+  ]) {
+    const d = desk();
+    let elapsed = 0;
+    d.driver.active = () => "editor";
+    if (ime) d.driver.literal = () => () => d.log.push(["restore", elapsed]);
+    d.driver.type = async (c) => {
+      elapsed += 7;
+      d.log.push([c, elapsed]);
+    };
+    d.driver.press = () => d.log.push(["tab", elapsed]);
+    await runner(d, {
+      platform: "win32",
+      slow,
+      delay: (ms) => (elapsed += ms),
+    }).act([
+      { action: "type", text: "你🌐" },
+      { action: "press", text: "tab" },
+    ]);
+    assert.deepEqual(d.log, [
+      ["你", 7],
+      ["🌐", 29],
+      ...(ime ? [["restore", 144]] : []),
+      ["tab", 29 + rest],
+    ]);
+  }
+});
+
+test("a failed Windows character stops the batch and restores the input method", async () => {
+  const d = desk();
+  d.driver.active = () => "editor";
+  d.driver.literal = () => () => d.log.push("restore");
+  d.driver.type = async (c) => {
+    d.log.push(c);
+    if (c === "b") throw Error("Delivery failed");
+  };
+  await assert.rejects(
+    runner(d, { platform: "win32" }).act([
+      { action: "type", text: "abc" },
+      { action: "press", text: "tab" },
+    ]),
+    /Delivery failed/,
+  );
+  assert.deepEqual(d.log, ["a", "b", "restore"]);
+});
+
 test("Windows typing stops at the first pause if focus changes, on cancel or on takeover", async () => {
   const controller = new AbortController();
   for (const [interrupt, error, signal] of [

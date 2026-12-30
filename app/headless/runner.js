@@ -185,10 +185,11 @@ function createRunner({
         await send("scroll", s.dy);
       }
       if (a === "press") await send("press", s.text, signal, keyTarget);
+      let typingRest = 0;
       // Paced like the app, stopping once the foreground window changes. Each
       // character still goes through send(), so cancel and verify apply.
       if (a === "type" && windows)
-        await typeWindowsText(
+        typingRest = await typeWindowsText(
           s.text,
           {
             active: () => driver.active(),
@@ -220,7 +221,7 @@ function createRunner({
         // The last key can have gone to another window too.
         if (linux) await verify(s, a);
       }
-      await pause(slow ? 250 : 55);
+      await pause(slow ? 250 : 55 - typingRest);
     }
     return "";
   }

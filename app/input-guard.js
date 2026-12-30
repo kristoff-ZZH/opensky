@@ -217,6 +217,7 @@ async function foreground(
 // receiving window time to process each code point, including surrogate pairs.
 // The caller must supply the window selected before any approval wait.
 async function typeWindowsText(text, driver, check, delay, target) {
+  const gap = 15;
   const characters = [...text.replace(/\r\n?/g, "\n")];
   async function checkTarget() {
     await check();
@@ -237,10 +238,11 @@ async function typeWindowsText(text, driver, check, delay, target) {
     for (const character of characters) {
       await checkTarget();
       await driver.type(character);
-      await delay(15);
+      await delay(gap);
     }
     // The app can still be busy with the last characters.
     if (restore) await delay(100);
+    return characters.length && !restore ? gap : 0;
   } finally {
     restore?.();
   }

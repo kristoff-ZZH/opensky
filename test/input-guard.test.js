@@ -155,23 +155,20 @@ test("an input method is off for the text on Windows and always comes back", asy
     const check = () => {
       if (++checks === stopAt) throw Error("Cancelled");
     };
-    const problem = await typeWindowsText(
+    const result = await typeWindowsText(
       "はい",
       driver,
       check,
       (ms) => events.push(ms),
       1n,
     ).catch((e) => e.message);
-    return [events, problem];
+    return [events, result];
   };
   // The app needs a moment for the last character before it's on again.
-  assert.deepEqual(await run(), [
-    ["off", "は", 15, "い", 15, 100, "on"],
-    undefined,
-  ]);
+  assert.deepEqual(await run(), [["off", "は", 15, "い", 15, 100, "on"], 0]);
   assert.deepEqual(await run({ off: false }), [
     ["off", "は", 15, "い", 15],
-    undefined,
+    15,
   ]);
   // The window can change while Windows checks the input method, even if
   // there's nothing to switch off.

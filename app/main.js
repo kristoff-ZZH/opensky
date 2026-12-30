@@ -3370,6 +3370,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
         if (sendEscape && token === epoch && (busy || voice)) watchEscape();
       }
     }
+    let typingRest = 0;
     if (a === "type" && driver.gnome && !(await driver.typable(s.text)))
       // Terminals paste from the selection, other apps from the clipboard.
       await paste(s.text, {
@@ -3386,7 +3387,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
         },
       });
     else if (a === "type" && process.platform === "win32")
-      await typeWindowsText(
+      typingRest = await typeWindowsText(
         s.text,
         driver,
         async () => {
@@ -3448,7 +3449,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
       // On X11, Opensky's own keys count as use too.
       hand.at = performance.now();
     }
-    if (!localOnly) await delay(config.slow ? 250 : 55);
+    if (!localOnly) await delay(config.slow ? 250 : 55 - typingRest);
     await verify();
     if (
       split &&
