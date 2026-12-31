@@ -1,7 +1,7 @@
 {
   "name": "opensky",
   "productName": "Opensky",
-  "version": "0.9.20",
+  "version": "0.9.22",
   "private": true,
   "description": "Control your desktop by voice or text",
   "author": "Saad Kamal and Opensky contributors",
@@ -228,8 +228,8 @@
   },
   "overrides": {
     "@electron/asar": "$@electron/asar",
-    "tar": "8.1.8",
-    "minimatch@>=7": "11.0.13",
+    "tar": "8.2.2",
+    "minimatch@>=7": "11.0.25",
     "semver@7": "7.8.6",
     "plist": "5.0.1"
   }
